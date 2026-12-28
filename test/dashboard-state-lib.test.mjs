@@ -1485,7 +1485,7 @@ assert.doesNotMatch(
 );
 assert.match(
   homepageSource,
-  /assets\/js\/main\.js\?v=timeline-alchedata-wordmark-20261026/,
+  /assets\/js\/main\.js\?v=umi-news-20261228/,
   "homepage must version main.js so removed timeline items are not revived by browser cache",
 );
 assert.equal(
@@ -1515,7 +1515,7 @@ assert.doesNotMatch(
 );
 assert.match(
   mainJsSource,
-  /SITE_ASSET_VERSION = 'timeline-alchedata-wordmark-20261026'[\s\S]+fetch\(versionedUrl\)/,
+  /SITE_ASSET_VERSION = 'umi-news-20261228'[\s\S]+fetch\(versionedUrl\)/,
   "main.js must version JSON content fetches so stale timeline data is not reused",
 );
 assert.doesNotMatch(
