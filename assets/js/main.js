@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'timeline-alchedata-wordmark-20261026';
+var SITE_ASSET_VERSION = 'umi-news-20261228';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
@@ -702,6 +702,7 @@ function buildNewsFromPublications(papers) {
           type: 'acceptance',
           paperTitle: paper.newsShort || paper.title,
           paperUrl: paperUrl,
+          nameInMinimal: venue.newsNameInMinimal === true,
           venue: venue.label,
           note: venue.newsNote || null
         });
@@ -736,7 +737,7 @@ function buildNewsFromPublications(papers) {
         acceptMap[key] = entry;
         grouped.push(entry);
       }
-      acceptMap[key].papers.push({ title: item.paperTitle, url: item.paperUrl });
+      acceptMap[key].papers.push({ title: item.paperTitle, url: item.paperUrl, nameInMinimal: item.nameInMinimal });
     } else {
       grouped.push(item);
     }
@@ -775,6 +776,11 @@ function buildNewsItemHtml(item, minimal) {
     if (minimal) {
       const n = item.papers.length;
       const note = item.note ? ' as ' + item.note : '';
+      if (n === 1 && item.papers[0].nameInMinimal) {
+        const p = item.papers[0];
+        const title = p.url ? `<a href="${p.url}">${p.title}</a>` : p.title;
+        return `[${item.date}] 🎉 ${title} accepted to ${item.venue}${note}!`;
+      }
       return `[${item.date}] 🎉 ${n} paper${n === 1 ? '' : 's'} accepted to ${item.venue}${note}!`;
     }
     const papersHtml = item.papers.map((p, i) => {
