@@ -1483,10 +1483,12 @@ assert.doesNotMatch(
   /Max Planck|Human Computer Interaction|HCI Lab|hci\.cs|clock\/|assets\/img\/clock\/|assets\/img\/timeline\/(?:hci-lab|mpi)\.png|assets\/pdf\/education\/mpi-|main(?:-full)?\.pdf|dashboard\/weekly-briefs\/20\d{2}/,
   "legacy portfolio paths and removed MPI/HCI content must not be referenced",
 );
-assert.match(
-  homepageSource,
-  /assets\/js\/main\.js\?v=umi-news-20261228/,
-  "homepage must version main.js so removed timeline items are not revived by browser cache",
+const siteAssetVersion = mainJsSource.match(/SITE_ASSET_VERSION = '([^']+)'/)?.[1];
+assert.ok(siteAssetVersion, "main.js must declare a non-empty SITE_ASSET_VERSION");
+assert.equal(
+  homepageSource.includes(`<script src="assets/js/main.js?v=${siteAssetVersion}"></script>`),
+  true,
+  "homepage must load main.js with the same version as SITE_ASSET_VERSION so stale scripts are not reused",
 );
 assert.equal(
   /<li id="news-phd-offer"/.test(homepageSource),
@@ -1515,7 +1517,7 @@ assert.doesNotMatch(
 );
 assert.match(
   mainJsSource,
-  /SITE_ASSET_VERSION = 'umi-news-20261228'[\s\S]+fetch\(versionedUrl\)/,
+  /SITE_ASSET_VERSION = '[^']+'[\s\S]+fetch\(versionedUrl\)/,
   "main.js must version JSON content fetches so stale timeline data is not reused",
 );
 assert.doesNotMatch(
