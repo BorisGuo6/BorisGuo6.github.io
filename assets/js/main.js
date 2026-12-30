@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'timeline-logo-frame-20261230';
+var SITE_ASSET_VERSION = 'timeline-company-labels-20261230';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
@@ -504,9 +504,9 @@ function renderTimelineChart(timeline) {
                   z-index:1;
                   box-shadow:0 1px 4px rgba(0,0,0,0.12);
                   transition:filter 0.15s;
-                " onmouseenter="this.style.filter='brightness(1.1)'" onmouseleave="this.style.filter=''" title="${item.label} · ${item.sub}" onclick="tlShowDetail('${safeId}')">
+                " onmouseenter="this.style.filter='brightness(1.1)'" onmouseleave="this.style.filter=''" title="${item.label}${item.sub ? ` · ${item.sub}` : ''}" onclick="tlShowDetail('${safeId}')">
                   ${showLabel ? `<div style="font-size:10px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:${compact ? '12px' : '1.3'};">${item.label}</div>` : ''}
-                  ${showLabel && showSub ? `<div style="font-size:9px;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;">${item.sub}</div>` : ''}
+                  ${showLabel && showSub && item.sub ? `<div style="font-size:9px;color:rgba(255,255,255,0.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;">${item.sub}</div>` : ''}
                 </div>`;
   }
 

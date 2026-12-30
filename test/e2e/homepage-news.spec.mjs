@@ -49,3 +49,18 @@ test("timeline detail logo canvases and compact cards remain uniform", async ({ 
     expect(measurements.every(m => !m.overflow)).toBeTruthy();
   }
 });
+
+test("selected timeline bars show only employer names while details retain roles", async ({ page }) => {
+  await page.goto("/");
+  for (const [id, company, role] of [
+    ["tl-samsung", "Samsung", "Research Intern"],
+    ["tl-alchedata", "Alchedata", "Remote Collaborator"],
+    ["tl-daimon-robotics", "Daimon Robotics", "Model Algorithm Intern"]
+  ]) {
+    const bar = page.locator(`#cv-timeline [onclick="tlShowDetail('${id}')"]`);
+    await expect(bar).toHaveText(company);
+    await expect(bar).toHaveAttribute("title", company);
+    await bar.click();
+    await expect(page.locator("#tl-detail-panel")).toContainText(role);
+  }
+});
