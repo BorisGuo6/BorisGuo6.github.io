@@ -22,3 +22,30 @@ test("homepage uses one heading weight and shows the updated advisor name", asyn
   await expect(page.locator("#entre-entries")).toContainText("Huazhi AI");
   await expect(page.locator("#entre-entries")).not.toContainText("TBA");
 });
+
+test("timeline detail logo canvases and compact cards remain uniform", async ({ page }) => {
+  for (const width of [320, 390, 768, 1200]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    await expect(page.locator("#cv-timeline")).toContainText("Samsung");
+    const measurements = await page.evaluate(() => {
+      window.applyMode(false);
+      return Object.keys(window._cachedTimeline.details).map(id => {
+        window.tlShowDetail(id);
+        const card = document.querySelector("#tl-detail-panel");
+        const logo = card.querySelector(".timeline-logo-frame");
+        return {
+          height: Math.round(card.getBoundingClientRect().height),
+          logoWidth: logo.offsetWidth,
+          logoHeight: logo.offsetHeight,
+          overflow: card.scrollWidth > card.clientWidth
+        };
+      });
+    });
+    expect(measurements.length).toBeGreaterThan(15);
+    expect(new Set(measurements.map(m => m.height)).size).toBe(1);
+    expect(new Set(measurements.map(m => m.logoHeight)).size).toBe(1);
+    expect(new Set(measurements.map(m => m.logoWidth)).size).toBe(1);
+    expect(measurements.every(m => !m.overflow)).toBeTruthy();
+  }
+});

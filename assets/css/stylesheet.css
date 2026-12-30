@@ -941,6 +941,56 @@ a:active {
   margin-bottom: 32px;
 }
 
+/* Keep every original logo on the same white presentation canvas. */
+.timeline-detail-card {
+  table-layout: fixed;
+  height: 144px;
+}
+.timeline-logo-cell {
+  box-sizing: border-box;
+  width: 164px;
+  padding: 16px;
+  vertical-align: middle;
+}
+.timeline-logo-frame {
+  box-sizing: border-box;
+  width: 132px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: 0 auto;
+  background: #fff;
+}
+.timeline-logo-frame .timeline-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.timeline-info-cell {
+  box-sizing: border-box;
+  padding: 14px 30px 14px 12px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.timeline-info-cell h3 {
+  margin: 0 0 6px;
+}
+@media (max-width: 520px) {
+  .timeline-detail-card { height: 176px; }
+  .timeline-logo-cell { width: 100px; padding: 10px; }
+  .timeline-logo-frame { width: 80px; height: 104px; padding: 4px; }
+  .timeline-logo-frame .timeline-wordmark { width: 100%; font-size: 11px; gap: 2px; }
+  .timeline-logo-frame .timeline-wordmark img { width: 16px; flex-basis: 16px; }
+  .timeline-info-cell { padding: 14px 25px 14px 4px; }
+}
+
+@media (max-width: 370px) {
+  .timeline-detail-card { height: 216px; }
+}
+
 .timeline-wordmark {
   display: flex;
   align-items: center;

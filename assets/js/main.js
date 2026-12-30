@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'samsung-brand-20261230';
+var SITE_ASSET_VERSION = 'timeline-logo-frame-20261230';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
@@ -54,9 +54,9 @@ function applyMode(full) {
 
 function buildTimelineLogo(d) {
   if (d.logoWordmark) {
-    return `<div class="timeline-wordmark"><img src="${d.logo}" alt="" loading="lazy"><span>${d.logoWordmark}</span></div>`;
+    return `<div class="timeline-logo-frame"><div class="timeline-wordmark"><img src="${d.logo}" alt="" loading="lazy"><span>${d.logoWordmark}</span></div></div>`;
   }
-  return `<img src="${d.logo}" style="width:100%; height:auto;" alt="" loading="lazy">`;
+  return `<div class="timeline-logo-frame"><img class="timeline-logo-image" src="${d.logo}" alt="" loading="lazy"></div>`;
 }
 
 function buildTimelineDetailTableMinimal(d) {
@@ -68,11 +68,11 @@ function buildTimelineDetailTableMinimal(d) {
     ? (d.roleBold ? `<b>${d.role}</b>` : d.role) + '<br>'
     : '';
   const h3Title = datesSpan ? `${heading} ${datesSpan}` : heading;
-  return `<table style="width:100%; border:none; padding:0px;"><tbody><tr>
-<td style="padding:25px; width:15%; vertical-align:middle; padding-top:20px;">
+  return `<table class="timeline-detail-card" style="width:100%; border:none; padding:0px;"><tbody><tr>
+<td class="timeline-logo-cell">
 ${buildTimelineLogo(d)}
 </td>
-<td style="padding-top:20px; padding-left:20px; padding-right:20px; width:85%; vertical-align:top;">
+<td class="timeline-info-cell">
 <h3>${h3Title}</h3>
 ${rolePart}
 </td></tr></tbody></table>`;
@@ -400,11 +400,11 @@ function buildTimelineDetailTable(id, d) {
   const extras = (d.extras || []).map(function (x) { return x + '<br>'; }).join('');
   const links = buildBtnLinksRow(d.links);
   const h3Title = datesSpan ? `${heading} ${datesSpan}` : heading;
-  return `<table id="${id}" style="width:98%; margin-left:20px; border:none; padding:0px;"><tbody><tr>
-<td style="padding:25px; width:15%; vertical-align:middle; padding-top:20px;">
+  return `<table id="${id}" class="timeline-detail-card" style="width:98%; margin-left:20px; border:none; padding:0px;"><tbody><tr>
+<td class="timeline-logo-cell">
 ${buildTimelineLogo(d)}
 </td>
-<td style="padding-top:20px; padding-left:20px; padding-right:20px; width:85%; vertical-align:top;">
+<td class="timeline-info-cell">
 <h3>${h3Title}</h3>
 ${rolePart}
 ${extras}
