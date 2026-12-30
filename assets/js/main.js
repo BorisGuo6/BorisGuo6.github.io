@@ -453,7 +453,11 @@ function renderTimelineChart(timeline) {
     const h = Math.max(bot - top, 14);
     const compact = h < 24;
     let left; let right; let bg; let radius; let showLabel;
-    if (item.lstrip) {
+    if (item.lane === 'left' || item.lane === 'right') {
+      left = item.lane === 'left' ? '1px' : 'calc(50% + 1px)';
+      right = item.lane === 'left' ? 'calc(50% + 1px)' : '1px';
+      bg = color; radius = '4px'; showLabel = true;
+    } else if (item.lstrip) {
       left = '1px'; right = 'calc(60% - 1px)'; bg = color;
       radius = '4px 0 0 0'; showLabel = false;
     } else if (item.rside) {
@@ -471,7 +475,7 @@ function renderTimelineChart(timeline) {
     }
 
     // Pixel width of this bar's content area (subtract borders + padding)
-    const barFrac = item.lstrip ? 0.38 : item.rside ? 0.56 : 1.0;
+    const barFrac = item.lane ? 0.48 : item.lstrip ? 0.38 : item.rside ? 0.56 : 1.0;
     const innerW = Math.max(Math.floor(colW * barFrac) - 12, 10);
 
     // Use pretext to decide whether label and sub text actually fit in the bar.
