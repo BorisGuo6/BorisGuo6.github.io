@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'timeline-company-labels-20261230';
+var SITE_ASSET_VERSION = 'timeline-company-cards-20261230';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
@@ -76,6 +76,22 @@ ${buildTimelineLogo(d)}
 <h3>${h3Title}</h3>
 ${rolePart}
 </td></tr></tbody></table>`;
+}
+
+// Measure the tallest compact card at the current viewport and font metrics.
+// Tables have an intrinsic minimum height; a fixed CSS height alone can expand
+// differently across browsers when long headings wrap.
+function normalizeCompactTimelineCard(content, details) {
+  const selected = content.querySelector('.timeline-detail-card');
+  if (!selected || !content.clientWidth) return;
+  const measure = document.createElement('div');
+  measure.setAttribute('aria-hidden', 'true');
+  measure.style.cssText = `position:fixed;left:-10000px;top:0;width:${content.clientWidth}px;visibility:hidden;pointer-events:none;`;
+  measure.innerHTML = Object.values(details).map(buildTimelineDetailTableMinimal).join('');
+  content.appendChild(measure);
+  const height = Math.ceil(Math.max(...Array.from(measure.querySelectorAll('.timeline-detail-card'), table => table.getBoundingClientRect().height)));
+  measure.remove();
+  if (height > 0) selected.style.height = `${height}px`;
 }
 
 // Apply minimal mode immediately (script runs after DOM is parsed since it's at bottom of body)
@@ -569,6 +585,9 @@ function renderTimelineChart(timeline) {
     panel.style.opacity = '0';
     panel.style.transform = 'translateY(-6px)';
     panel.style.display = 'block';
+    if (!window.siteFullMode && window._cachedTimeline) {
+      normalizeCompactTimelineCard(content, window._cachedTimeline.details);
+    }
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         panel.style.transition = 'opacity 0.22s ease, transform 0.22s ease';

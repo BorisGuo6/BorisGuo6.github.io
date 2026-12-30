@@ -50,7 +50,7 @@ test("timeline detail logo canvases and compact cards remain uniform", async ({ 
   }
 });
 
-test("selected timeline bars show only employer names while details retain roles", async ({ page }) => {
+test("selected timeline bars and cards hide employer roles", async ({ page }) => {
   await page.goto("/");
   for (const [id, company, role] of [
     ["tl-samsung", "Samsung", "Research Intern"],
@@ -61,6 +61,7 @@ test("selected timeline bars show only employer names while details retain roles
     await expect(bar).toHaveText(company);
     await expect(bar).toHaveAttribute("title", company);
     await bar.click();
-    await expect(page.locator("#tl-detail-panel")).toContainText(role);
+    await expect(page.locator("#tl-detail-panel")).toContainText(company);
+    await expect(page.locator("#tl-detail-panel")).not.toContainText(role);
   }
 });
