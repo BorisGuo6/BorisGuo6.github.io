@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'umi-news-20261228';
+var SITE_ASSET_VERSION = 'samsung-20261230';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
