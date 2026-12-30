@@ -1,7 +1,7 @@
 // Main JavaScript file for BorisGuo6.github.io
 // Contains all interactive functionality for the personal website
 
-var SITE_ASSET_VERSION = 'samsung-transition-20261230';
+var SITE_ASSET_VERSION = 'samsung-brand-20261230';
 var _deferredThirdPartyLoaded = false;
 
 // ============================================================================
